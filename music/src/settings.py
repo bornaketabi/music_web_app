@@ -5,9 +5,12 @@ Django settings for the music web application.
 import os
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR.parent / ".env")
 
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY")
 if not SECRET_KEY:
